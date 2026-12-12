@@ -81,7 +81,7 @@ Used as a Ruby library: callers invoke `VisionOcrmac.recognize(path) → String`
 
 ## Related projects
 
-- `~/dev/src/github.com/bash0C7/swift_gem` — framework parent. extconf.rb calls `SwiftGem::Mkmf.create_swift_makefile`. Scaffold parity is anchored here
+- `~/dev/src/github.com/minishibakobo/swift_gem` — framework parent. extconf.rb calls `SwiftGem::Mkmf.create_swift_makefile`. Scaffold parity is anchored here
 - `~/dev/src/github.com/bash0C7/archives_go_jp_searcher` — first caller. `VisionStrategy#default_run` injects `VisionOcrmac.method(:recognize)` as its runner
 
 ## Environment requirements
