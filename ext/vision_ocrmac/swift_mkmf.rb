@@ -11,20 +11,18 @@ module SwiftGem
     extend ::MakeMakefile
 
     DEFAULT_BUILDER = lambda do |package, source_dir|
-      header_path = File.join(File.expand_path(source_dir), "#{package}-Swift.h")
-      ok = system(
-        "swift", "build", "-c", "release", "--package-path", source_dir,
-        "-Xswiftc", "-emit-clang-header-path", "-Xswiftc", header_path
-      )
+      ok = system("xcrun", "swift", "build", "-c", "release", "--package-path", source_dir)
       raise "swift build failed for package #{package.inspect}" unless ok
-      File.expand_path(".build/release", source_dir)
+
+      build_dir = File.expand_path(".build", source_dir)
+      [File.join(build_dir, "release"), File.join(build_dir, "out/Intermediates.noindex/GeneratedModuleMaps")]
     end
 
     def self.create_swift_makefile(target, package:, source_dir:, builder: DEFAULT_BUILDER,
                                    swift_version_probe: SwiftVersionCheck.method(:default_probe))
       SwiftVersionCheck.call!(prober: swift_version_probe)
-      lib_dir = builder.call(package, source_dir)
-      $CFLAGS  << " -I#{File.expand_path(source_dir)}"
+      lib_dir, header_dir = builder.call(package, source_dir)
+      $CFLAGS  << " -I#{header_dir}"
       $LDFLAGS << " -Wl,-rpath,#{lib_dir} -L#{lib_dir} -l#{package}"
       create_makefile(target)
     end
